@@ -426,8 +426,8 @@ function render(){
       h+='</div></div>';
     }
     h+='</div>';
-    if(S.style==='st'||S.style==='bq') h+='<div class="pcnote">写真は制作例です。花材・ラッピングは季節や仕入れにより異なります。'+(S.style==='st'?'<br>置くだけブーケは器の大きさの都合で、5,500円くらいまでのご用意です。':'')+'</div>';
-    else h+='<div class="pcnote">写真は制作例です。花材・器は季節や仕入れにより異なります。'+(S.style!=='kumi'?'<br>写真はアレンジメントの例です。ほかのスタイルも、同じくらいの色合い・ボリュームでお作りします。':'')+'</div>';
+    if(S.style==='st'||S.style==='bq') h+='<div class="pcnote">写真は制作例です。花材・ラッピングは季節や仕入れにより異なります。<br>大きさは目安で、お花によって変わります。'+(S.style==='st'?'<br>置くだけブーケは器の大きさの都合で、5,500円くらいまでのご用意です。':'')+'</div>';
+    else h+='<div class="pcnote">写真は制作例です。花材・器は季節や仕入れにより異なります。<br>大きさは目安で、お花によって変わります。'+(S.style!=='kumi'?'<br>写真はアレンジメントの例です。ほかのスタイルも、同じくらいの色合い・ボリュームでお作りします。':'')+'</div>';
     if(S.style==='kumi'){h+='<div style="font-size:12px;color:#9a7060;background:#faf4f0;border:.5px solid #e8d8d0;border-radius:8px;padding:10px 12px;margin-top:10px;line-height:1.7">季節のお供えに相応しいお花で組みます。<br>対でご希望の場合は、下のご希望欄にご記入ください。</div>';}
     h+='<label class="lbl" style="margin-top:12px">ご予算を直接入力（任意）</label>';
     h+='<input type="text" placeholder="例：7,000円くらい" value="'+S.custPrice+'" oninput="S.custPrice=this.value;S.price=null;renderSteps()">';
