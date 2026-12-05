@@ -273,7 +273,8 @@ function pickCalDate(y,m,d){
   render();
 }
 
-var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:null,price:null,custPrice:'',date:null,calDate:null,time:null,name:'',tel:'',email:'',bag:false,card:false,pick:null,note:''};
+var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:null,price:null,custPrice:'',date:null,calDate:null,time:null,name:'',tel:'',email:'',bag:false,card:false,pick:null,zakka:{},note:''};
+var zakka=[{id:'hb',name:'Happy Birthday',desc:'木のピック',price:400,img:'zakka-hb'},{id:'ty',name:'Thank you',desc:'木のピック',price:400,img:'zakka-ty'},{id:'cg',name:'Congrats',desc:'木のピック',price:400,img:'zakka-cg'},{id:'shibab',name:'柴犬（茶）',desc:'マスコットのピック',price:980,img:'zakka-shiba-brown'},{id:'shibak',name:'柴犬（黒）',desc:'マスコットのピック',price:980,img:'zakka-shiba-black'}];
 var p1list=[{id:'gift',name:'ギフト'},{id:'self',name:'自宅用'}];
 var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'other',name:'その他'}];
 var kuyoC=[{id:'any',name:'おまかせ',desc:'色の入ったやさしい雰囲気'},{id:'white',name:'白系',desc:'白に淡い色が少し入ります'}];
@@ -400,6 +401,7 @@ function render(){
       h='<div class="card"><div class="sec">色合いを選んでください</div><div class="g2">';
       for(var i=0;i<moods.length;i++){var m=moods[i];h+='<div class="tile'+(S.mood===m.id?' on':'')+'\" onclick="pick(\'mood\',\''+m.id+'\')"><img class="timg" src="'+(S.style==='bq'?moodPhotosBq:S.style==='st'?moodPhotosSt:moodPhotos)[m.id]+'.jpg" alt="'+m.name+'" loading="lazy"><div class="tname">'+m.name+'</div><div class="tdesc">'+m.desc+'</div></div>';}
       h+='</div><div class="pcnote">'+((S.style==='bq'||S.style==='st')?'写真は制作例です。花材・ラッピングは季節や仕入れにより異なります。':'写真は制作例です。花材・器は季節や仕入れにより異なります。<br>写真はアレンジメントの例です。ほかのスタイルも、同じくらいの色合いでお作りします。')+'</div></div>';
+      h+=zakkaHtml();
       h+='<button class="btn" '+(S.mood?'':'disabled')+' onclick="go()">金額を選ぶ →</button>';
     }
     h+='<button class="bbk" onclick="back()">← もどる</button>';
@@ -458,7 +460,6 @@ function render(){
     h+='<div class="chip'+(S.use==='self'?' on':'')+'" onclick="S.use=\'self\';render()">ご自宅用</div></div>';
     h+='<div style="margin-top:16px">';
     h+='<div class="oi'+(S.bag?' on':'')+'\" onclick="tog(\'bag\')"><div class="chk'+(S.bag?' on':'')+'\">'+(S.bag?'✓':'')+'</div><div><div style="font-size:13px">紙袋（有料）</div><div style="font-size:11px;color:#a08878">大きさによって現地精算 100〜300円</div></div></div>';
-    if(pickOk()){h+='<div style="margin:10px 0 4px;font-size:13px">ハートのピック（+500円・税込）</div><div style="font-size:11px;color:#a08878;margin-bottom:6px">成人式・卒業式・入学式・お誕生日などに。花束に添えます</div><div class="chips">';h+='<div class="chip'+(!S.pick?' on':'')+'" onclick="S.pick=null;render()">なし</div>';h+='<div class="chip'+(S.pick==='pink'?' on':'')+'" onclick="S.pick=\'pink\';render()">ピンク</div>';h+='<div class="chip'+(S.pick==='blue'?' on':'')+'" onclick="S.pick=\'blue\';render()">ブルー</div></div>';}
     h+='<div class="oi'+(S.card?' on':'')+'\" onclick="tog(\'card\')"><div class="chk'+(S.card?' on':'')+'\">'+(S.card?'✓':'')+'</div><div><div style="font-size:13px">メッセージカード（無料）</div><div style="font-size:11px;color:#a08878">必要な場合は備考にご記入ください</div></div></div>';
     h+='</div>';
     h+='<label class="lbl">その他のご希望・メッセージカードの内容（任意）</label>';
@@ -489,7 +490,7 @@ function render(){
     h+='<div class="sr"><span class="sl">来店日時</span><span>'+(d.getMonth()+1)+'/'+d.getDate()+'('+days[d.getDay()]+') '+S.time+'</span></div>';
     if(S.bag) h+='<div class="sr"><span class="sl">紙袋</span><span>あり（現地精算）</span></div>';
     if(S.card) h+='<div class="sr"><span class="sl">メッセージカード</span><span>あり（無料）</span></div>';
-    if(pickOk()&&S.pick) h+='<div class="sr"><span class="sl">ハートのピック</span><span>'+(S.pick==='pink'?'ピンク':'ブルー')+'（+500円）</span></div>';
+    var zl=zakkaList();if(zl.length) h+='<div class="sr"><span class="sl">雑貨</span><span style="text-align:right;max-width:200px;font-size:12px">'+zl.join('<br>')+'</span></div>';
     if(S.note) h+='<div class="sr"><span class="sl">備考</span><span style="text-align:right;max-width:180px;font-size:12px">'+S.note+'</span></div>';
     h+='<div class="sr last"><span>ご予算</span><span>'+(S.price==='p2200'?'2,200円（一対）':pr?pr.label:S.custPrice)+'</span></div>';
     h+='</div>';
@@ -500,7 +501,7 @@ function render(){
   c.innerHTML=h;
 }
 
-function pick(k,v){S[k]=v;if(k==='style'&&v==='st'&&stOver(S.price))S.price=null;if((k==='mood'||k==='kuyo')&&S.step===4){go();return;}render();}
+function pick(k,v){S[k]=v;if(k==='style'&&v==='st'&&stOver(S.price))S.price=null;if(k==='kuyo'&&S.step===4){go();return;}render();}
 function stOver(id){return id==='p6600'||id==='p8800'||id==='p11000';} // 置くだけブーケで選べない値段
 function pickTime(t){S.time=t;render();}
 function pickPrice(v){S.price=v;S.custPrice='';go();}
@@ -508,6 +509,19 @@ function selP1(v){S.purpose1=v;S.purpose2=null;S.step=2;render();}
 function selP2(v){S.purpose2=v;S.purpose1=null;S.kuyo=null;S.style=null;S.mood=null;render();}
 function tog(k){S[k]=!S[k];render();}
 function pickOk(){return S.style==='bq'&&S.purpose2!=='kuyo';}
+function zakkaHtml(){
+  var h='<div class="card"><div class="sec">雑貨を添える（お好みで・税込）</div><div style="font-size:12px;color:#a08878;margin:-4px 0 10px">お誕生日・お祝い・成人式・卒業式・入学式などに。いくつでも選べます。なしでも大丈夫です。</div><div class="g2">';
+  if(pickOk()){
+    h+='<div class="tile'+(S.pick?' on':'')+'"><img class="timg" src="zakka-heart.jpg" alt="ハートのバルーン" loading="lazy"><div class="tname">ハートのバルーン</div><div class="tdesc">+500円・花束だけ</div><div class="chips" style="justify-content:center;gap:4px;margin-top:6px">';
+    h+='<div class="chip'+(S.pick==='pink'?' on':'')+'" style="padding:5px 10px;font-size:12px" onclick="S.pick=S.pick===\'pink\'?null:\'pink\';render()">ピンク</div>';
+    h+='<div class="chip'+(S.pick==='blue'?' on':'')+'" style="padding:5px 10px;font-size:12px" onclick="S.pick=S.pick===\'blue\'?null:\'blue\';render()">ブルー</div></div></div>';
+  }
+  for(var i=0;i<zakka.length;i++){var z=zakka[i];h+='<div class="tile'+(S.zakka[z.id]?' on':'')+'" onclick="togZ(\''+z.id+'\')"><img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy"><div class="tname">'+(S.zakka[z.id]?'✓ ':'')+z.name+'</div><div class="tdesc">'+z.desc+'・+'+z.price+'円</div></div>';}
+  h+='</div><div class="pcnote">'+(pickOk()?'ハートのバルーンの写真は形の見本です。色はピンクかブルーです。<br>':'')+'形や色は仕入れにより変わることがあります。</div></div>';
+  return h;
+}
+function togZ(id){if(S.zakka[id])delete S.zakka[id];else S.zakka[id]=true;render();}
+function zakkaList(){var a=[];if(pickOk()&&S.pick)a.push('ハートのバルーン '+(S.pick==='pink'?'ピンク':'ブルー')+'（+500円）');if(S.purpose2!=='kuyo'){for(var i=0;i<zakka.length;i++){var z=zakka[i];if(S.zakka[z.id])a.push(z.name+'（+'+z.price+'円）');}}return a;}
 function go(){var o=so(),i=o.indexOf(S.step);S.step=o[i+1]||S.step+1;render();window.scrollTo(0,0);}
 function back(){var o=so(),i=o.indexOf(S.step);S.step=i>0?o[i-1]:1;render();window.scrollTo(0,0);}
 
@@ -548,7 +562,7 @@ function sendForm(){
     datetime: dateStr,
     bag: S.bag?'あり（現地精算）':'なし',
     card: S.card?'あり（無料）':'なし',
-    pick: (pickOk()&&S.pick)?(S.pick==='pink'?'ピンク':'ブルー')+'（+500円）':'なし',
+    zakka: zakkaList().join('、')||'なし',
     note: S.note||'なし',
     _subject: '【ご来店予約】'+S.name+'様 '+dateStr,
     _replyto: S.email||''
