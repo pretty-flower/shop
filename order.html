@@ -498,7 +498,7 @@ function render(){
     var zl=zakkaList();if(zl.length) h+='<div class="sr"><span class="sl">雑貨</span><span style="text-align:right;max-width:200px;font-size:12px">'+zl.join('<br>')+'</span></div>';
     if(S.from) h+='<div class="sr"><span class="sl">知ったきっかけ</span><span>'+S.from+'</span></div>';
     if(S.note) h+='<div class="sr"><span class="sl">備考</span><span style="text-align:right;max-width:180px;font-size:12px">'+S.note+'</span></div>';
-    h+='<div class="sr last"><span>ご予算</span><span>'+(S.price==='p2200'?'2,200円（一対）':pr?pr.label:S.custPrice)+'</span></div>';
+    h+='<div class="sr last"><span>'+(zakkaSum()?'合計（税込）':'ご予算')+'</span><span>'+totalStr(S.price==='p2200'?'2,200円（一対）':pr?pr.label:S.custPrice)+'</span></div>';
     h+='</div>';
     h+='<div style="font-size:12px;color:#9a7060;background:#faf4f0;border:.5px solid #e8d8d0;border-radius:8px;padding:12px 14px;margin-bottom:1rem;line-height:1.8">この内容でよろしければ「予約を送信する」を押してください。<br><span style="color:#b8a89a">✦</span> ボタンを押すと<strong style="color:#9a7060">別のフォーム（確認画面）に移動します</strong>。<br><span style="color:#b8a89a">✦</span> 確認画面の「送信する」を押すと予約が完了します。<br><span style="color:#b8a89a">✦</span> 完了後、ご登録のメールアドレスに自動返信メールをお送りします。</div>';
     h+='<button class="btn" id="sbtn" onclick="sendForm()">予約を送信する ✉️</button>';
@@ -529,6 +529,8 @@ function zakkaHtml(){
   return h;
 }
 function togZ(id){if(S.zakka[id])delete S.zakka[id];else S.zakka[id]=true;render();}
+function zakkaSum(){var t=0;if(pickOk()&&S.pick)t+=500;if(S.purpose2!=='kuyo'&&(!S.item||S.item.zakka)){for(var i=0;i<zakka.length;i++){if(S.zakka[zakka[i].id])t+=zakka[i].price;}}return t;}
+function totalStr(bs){var zs=zakkaSum();if(!zs)return bs;var m=String(bs).match(/([\d,]+)円/);if(!m)return bs+'＋雑貨 '+zs.toLocaleString()+'円';var b=+m[1].replace(/,/g,'');return (b+zs).toLocaleString()+'円'+(/から/.test(bs)?'から':'')+'<div style="font-size:11px;color:#a08878;font-weight:400">お花 '+b.toLocaleString()+'円＋雑貨 '+zs.toLocaleString()+'円</div>';}
 function zakkaList(){var a=[];if(pickOk()&&S.pick)a.push('ハートのバルーン '+(S.pick==='pink'?'ピンク':'ブルー')+'（+500円）');if(S.purpose2!=='kuyo'&&(!S.item||S.item.zakka)){for(var i=0;i<zakka.length;i++){var z=zakka[i];if(S.zakka[z.id])a.push(z.name+'（+'+z.price+'円）');}}return a;}
 function go(){var o=so(),i=o.indexOf(S.step);S.step=o[i+1]||S.step+1;render();window.scrollTo(0,0);}
 function back(){var o=so(),i=o.indexOf(S.step);S.step=i>0?o[i-1]:1;render();window.scrollTo(0,0);}
@@ -571,6 +573,7 @@ function sendForm(){
     bag: S.bag?'あり（現地精算）':'なし',
     card: S.card?'あり（無料）':'なし',
     zakka: zakkaList().join('、')||'なし',
+    total: zakkaSum()?totalStr(S.price==='p2200'?'2,200円（一対）':pr?pr.label:S.custPrice).replace(/<[^>]+>/g,' '):'雑貨なし',
     from: S.from||'未選択',
     note: S.note||'なし',
     _subject: '【ご来店予約】'+S.name+'様 '+dateStr,
