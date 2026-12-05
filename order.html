@@ -513,12 +513,14 @@ function pickOk(){return S.style==='bq'&&S.purpose2!=='kuyo';}
 function zakkaHtml(){
   var h='<div class="card"><div class="sec">雑貨を添える（お好みで・税込）</div><div style="font-size:12px;color:#a08878;margin:-4px 0 10px">'+(S.item?'Thank you などを添えて、メッセージの代わりに。':'お誕生日・お祝い・成人式・卒業式・入学式などに。')+'いくつでも選べます。なしでも大丈夫です。</div><div class="g2">';
   if(pickOk()){
-    h+='<div class="tile'+(S.pick?' on':'')+'"><img class="timg" src="zakka-heart.jpg" alt="ハートのバルーン" loading="lazy"><div class="tname">ハートのバルーン</div><div class="tdesc">+500円・花束だけ</div><div class="chips" style="justify-content:center;gap:4px;margin-top:6px">';
-    h+='<div class="chip'+(S.pick==='pink'?' on':'')+'" style="padding:5px 10px;font-size:12px" onclick="S.pick=S.pick===\'pink\'?null:\'pink\';render()">ピンク</div>';
-    h+='<div class="chip'+(S.pick==='blue'?' on':'')+'" style="padding:5px 10px;font-size:12px" onclick="S.pick=S.pick===\'blue\'?null:\'blue\';render()">ブルー</div></div></div>';
+    h+='<div class="tile'+(S.pick?' on':'')+'" style="grid-column:1/-1;cursor:default"><div class="tname">ハートのバルーン</div><div class="tdesc" style="margin-bottom:8px">+500円・花束だけ・写真を押して色を選んでください</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+    var hc=[{id:'pink',name:'ピンク',img:'zakka-heart-pink'},{id:'blue',name:'ブルー',img:'zakka-heart-blue'}];
+    for(var k=0;k<hc.length;k++){var c=hc[k],on=S.pick===c.id;h+='<div onclick="S.pick=S.pick===\''+c.id+'\'?null:\''+c.id+'\';render()" style="cursor:pointer;border-radius:8px;padding:4px;border:'+(on?'2px solid #b8975a':'2px solid transparent')+'"><img class="timg" src="'+c.img+'.jpg" alt="ハートのバルーン '+c.name+'" loading="lazy" style="margin-bottom:4px"><div style="font-size:13px">'+(on?'✓ ':'')+c.name+'</div></div>';}
+    h+='</div></div>';
+
   }
   for(var i=0;i<zakka.length;i++){var z=zakka[i];h+='<div class="tile'+(S.zakka[z.id]?' on':'')+'" onclick="togZ(\''+z.id+'\')"><img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy"><div class="tname">'+(S.zakka[z.id]?'✓ ':'')+z.name+'</div><div class="tdesc">'+z.desc+'・+'+z.price+'円</div></div>';}
-  h+='</div><div class="pcnote">'+(pickOk()?'ハートのバルーンの写真は形の見本です。色はピンクかブルーです。<br>':'')+'形や色は仕入れにより変わることがあります。</div></div>';
+  h+='</div><div class="pcnote">'+(pickOk()?'ハートのバルーンの写真は制作例です。お花とラッピングは季節や仕入れにより異なります。<br>':'')+'形や色は仕入れにより変わることがあります。</div></div>';
   return h;
 }
 function togZ(id){if(S.zakka[id])delete S.zakka[id];else S.zakka[id]=true;render();}
