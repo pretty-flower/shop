@@ -273,7 +273,8 @@ function pickCalDate(y,m,d){
   render();
 }
 
-var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:null,price:null,custPrice:'',date:null,calDate:null,time:null,name:'',tel:'',email:'',bag:false,card:false,pick:null,zakka:{},note:''};
+var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:null,price:null,custPrice:'',date:null,calDate:null,time:null,name:'',tel:'',email:'',bag:false,card:false,pick:null,zakka:{},from:null,note:''};
+var froms=['Instagram','Google（検索・マップ）','LINE','ホームページ','ご紹介','お店の前を通って','その他'];
 var zakka=[{id:'hb',name:'Happy Birthday',desc:'木のピック',price:400,img:'zakka-hb'},{id:'ty',name:'Thank you',desc:'木のピック',price:400,img:'zakka-ty'},{id:'cg',name:'Congrats',desc:'木のピック',price:400,img:'zakka-cg'},{id:'shibab',name:'柴犬（茶）',desc:'マスコットのピック',price:980,img:'zakka-shiba-brown'},{id:'shibak',name:'柴犬（黒）',desc:'マスコットのピック',price:980,img:'zakka-shiba-black'}];
 var p1list=[{id:'gift',name:'ギフト'},{id:'self',name:'自宅用'}];
 var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'other',name:'その他'}];
@@ -459,6 +460,9 @@ function render(){
     h+='<label class="lbl">どなたへのお花ですか？</label><div class="chips">';
     h+='<div class="chip'+(S.use==='gift'?' on':'')+'" onclick="S.use=\'gift\';render()">ギフト（贈りもの）</div>';
     h+='<div class="chip'+(S.use==='self'?' on':'')+'" onclick="S.use=\'self\';render()">ご自宅用</div></div>';
+    h+='<label class="lbl">どこで pretty flower を知りましたか？（任意）</label><div class="chips">';
+    for(var fi=0;fi<froms.length;fi++){h+='<div class="chip'+(S.from===froms[fi]?' on':'')+'" onclick="S.from=S.from===froms['+fi+']?null:froms['+fi+'];render()">'+froms[fi]+'</div>';}
+    h+='</div>';
     h+='<div style="margin-top:16px">';
     h+='<div class="oi'+(S.bag?' on':'')+'\" onclick="tog(\'bag\')"><div class="chk'+(S.bag?' on':'')+'\">'+(S.bag?'✓':'')+'</div><div><div style="font-size:13px">紙袋（有料）</div><div style="font-size:11px;color:#a08878">大きさによって現地精算 100〜300円</div></div></div>';
     h+='<div class="oi'+(S.card?' on':'')+'\" onclick="tog(\'card\')"><div class="chk'+(S.card?' on':'')+'\">'+(S.card?'✓':'')+'</div><div><div style="font-size:13px">メッセージカード（無料）</div><div style="font-size:11px;color:#a08878">必要な場合は備考にご記入ください</div></div></div>';
@@ -492,6 +496,7 @@ function render(){
     if(S.bag) h+='<div class="sr"><span class="sl">紙袋</span><span>あり（現地精算）</span></div>';
     if(S.card) h+='<div class="sr"><span class="sl">メッセージカード</span><span>あり（無料）</span></div>';
     var zl=zakkaList();if(zl.length) h+='<div class="sr"><span class="sl">雑貨</span><span style="text-align:right;max-width:200px;font-size:12px">'+zl.join('<br>')+'</span></div>';
+    if(S.from) h+='<div class="sr"><span class="sl">知ったきっかけ</span><span>'+S.from+'</span></div>';
     if(S.note) h+='<div class="sr"><span class="sl">備考</span><span style="text-align:right;max-width:180px;font-size:12px">'+S.note+'</span></div>';
     h+='<div class="sr last"><span>ご予算</span><span>'+(S.price==='p2200'?'2,200円（一対）':pr?pr.label:S.custPrice)+'</span></div>';
     h+='</div>';
@@ -566,6 +571,7 @@ function sendForm(){
     bag: S.bag?'あり（現地精算）':'なし',
     card: S.card?'あり（無料）':'なし',
     zakka: zakkaList().join('、')||'なし',
+    from: S.from||'未選択',
     note: S.note||'なし',
     _subject: '【ご来店予約】'+S.name+'様 '+dateStr,
     _replyto: S.email||''
