@@ -275,11 +275,13 @@ function pickCalDate(y,m,d){
 
 var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:null,price:null,custPrice:'',date:null,calDate:null,time:null,name:'',tel:'',email:'',bag:false,card:false,pick:null,zakka:{},from:null,note:''};
 var froms=['Instagram','Google（検索・マップ）','LINE','ホームページ','ご紹介','お店の前を通って','その他'];
-var zakka=[{id:'hb',name:'Happy Birthday',desc:'木のピック',price:400,img:'zakka-hb'},{id:'ty',name:'Thank you',desc:'木のピック',price:400,img:'zakka-ty'},{id:'cg',name:'Congrats',desc:'木のピック',price:400,img:'zakka-cg'},{id:'shibab',name:'柴犬（茶）',desc:'マスコットのピック',price:980,img:'zakka-shiba-brown'},{id:'shibak',name:'柴犬（黒）',desc:'マスコットのピック',price:980,img:'zakka-shiba-black'}];
+var zakka=[{id:'hb',name:'Happy Birthday',desc:'木のピック',price:400,img:'zakka-hb',img2:'zakka-hb-arrange'},{id:'ty',name:'Thank you',desc:'木のピック',price:400,img:'zakka-ty'},{id:'cg',name:'Congrats',desc:'木のピック',price:400,img:'zakka-cg'},{id:'shibab',name:'柴犬（茶）',desc:'マスコットのピック',price:980,img:'zakka-shiba-brown'},{id:'shibak',name:'柴犬（黒）',desc:'マスコットのピック',price:980,img:'zakka-shiba-black'}];
 var p1list=[{id:'gift',name:'ギフト'},{id:'self',name:'自宅用'}];
 var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'other',name:'その他'}];
 var kuyoC=[{id:'any',name:'おまかせ',desc:'色の入ったやさしい雰囲気'},{id:'white',name:'白系',desc:'白に淡い色が少し入ります'}];
 var styles=[{id:'bq',icon:'💐',name:'花束',desc:''},{id:'ba',icon:'🧺',name:'カゴアレンジ',desc:'アレンジメント'},{id:'st',icon:'🌷',name:'置くだけブーケ',desc:'スタンディング'},{id:'kumi',icon:'🌾',name:'組み束',desc:''}];
+// 色合いの出し方（12/5 まみさん）: 1/9まで 赤系（ひらひら）・イエロー系（ナチュラル）は出さない。12/24から1/9は おまかせだけ。1/10からは全部もどる
+function moodsShown(){var t=dateKey(new Date());if(t>'2027-01-09')return moods;if(t>='2026-12-24')return moods.filter(function(m){return m.id==='kise';});return moods.filter(function(m){return m.id!=='hira'&&m.id!=='natu';});}
 var moods=[{id:'kise',icon:'✨',name:'季節のおまかせ',desc:'旬の花をお任せで'},{id:'fuwa',icon:'🌸',name:'ふわふわ',desc:'淡いピンクなど'},{id:'hira',icon:'🌹',name:'ひらひら',desc:'赤など 華やかな雰囲気'},{id:'yura',icon:'🌿',name:'ゆらゆら',desc:'白・グリーン 爽やか系'},{id:'natu',icon:'🌼',name:'ナチュラル',desc:'イエローなど'}];
 var prices=[{id:'p3300',label:'3,300円',size:'手のひらサイズ',kumiSize:'長さ約35〜45cm・小ぶり',tag:'S',tagDesc:'小さな贈りもの',scene:'ちょっとしたお礼・気軽なプレゼントに。',kumiTagDesc:'小さなお供え',kumiScene:'気兼ねないお供えに。'},{id:'p4400',label:'4,400円',size:'高さ約22cm程度',kumiSize:'長さ約45〜50cm・ボリューム感',tag:'M',tagDesc:'季節を贈る',scene:'季節のお花を少し華やかに楽しみたい方へ。',kumiTagDesc:'季節のお供え',kumiScene:'季節を感じられるお供えに。'},{id:'p5500',label:'5,500円',size:'高さ約25〜30cm',kumiSize:'長さ約50〜60cm・ボリュームあり',tag:'L',tagDesc:'人気No.1✨',scene:'お誕生日・記念日・母の日など、迷ったらこちらがおすすめです。',kumiTagDesc:'法事や枕花など',kumiScene:'迷った時はこちらがおすすめです。'},{id:'p6600',label:'6,600円',size:'高さ約30cm・ボリューム',kumiSize:'長さ約60cm・華やかな印象',tag:'L+',tagDesc:'ワンランク上',scene:'いつもより少し贈りものにボリュームを持たせたい時に。'},{id:'p8800',label:'8,800円',size:'高さ約35cm・存在感',kumiSize:'長さ約60cm以上・存在感たっぷり',tag:'LL',tagDesc:'華やぎを添えて',scene:'ボリューム感があり、特別な日の贈りものに。',kumiScene:'ボリューム感があり、特別な日のお供えに。'},{id:'p11000',label:'11,000円',size:'高さ約40cm・豪華',kumiSize:'長さ60cm以上・法事・葬儀向け',tag:'XL',tagDesc:'とっておきの贈りもの',scene:'開店祝い・周年祝いなど、特別なお祝いに。ご希望に合わせてお作りします。',kumiTagDesc:'大切なお供え',kumiScene:'初盆や一回忌、お世話になった方など特別なお供えに。'}];
 // 色合いボタンの写真
@@ -400,8 +402,9 @@ function render(){
       h+='<button class="btn" '+(S.kuyo?'':'disabled')+' onclick="go()">金額を選ぶ →</button>';
     }else{
       h='<div class="card"><div class="sec">色合いを選んでください</div><div class="g2">';
-      for(var i=0;i<moods.length;i++){var m=moods[i];h+='<div class="tile'+(S.mood===m.id?' on':'')+'\" onclick="pick(\'mood\',\''+m.id+'\')"><img class="timg" src="'+(S.style==='bq'?moodPhotosBq:S.style==='st'?moodPhotosSt:moodPhotos)[m.id]+'.jpg" alt="'+m.name+'" loading="lazy"><div class="tname">'+m.name+'</div><div class="tdesc">'+m.desc+'</div></div>';}
+      var ms=moodsShown();for(var i=0;i<ms.length;i++){var m=ms[i];h+='<div class="tile'+(S.mood===m.id?' on':'')+'\" onclick="pick(\'mood\',\''+m.id+'\')"><img class="timg" src="'+(S.style==='bq'?moodPhotosBq:S.style==='st'?moodPhotosSt:moodPhotos)[m.id]+'.jpg" alt="'+m.name+'" loading="lazy"><div class="tname">'+m.name+'</div><div class="tdesc">'+m.desc+'</div></div>';}
       h+='</div><div class="pcnote">'+((S.style==='bq'||S.style==='st')?'写真は制作例です。花材・ラッピングは季節や仕入れにより異なります。':'写真は制作例です。花材・器は季節や仕入れにより異なります。<br>写真はアレンジメントの例です。ほかのスタイルも、同じくらいの色合いでお作りします。')+'</div></div>';
+      if(dateKey(new Date())<='2027-01-09') h+='<div class="pcnote" style="margin:-6px 0 12px">12月29日から1月9日のお渡しは、お花の色はおまかせになります（年末年始はお花の種類が少ないため）。</div>';
       h+=zakkaHtml();
       h+='<button class="btn" '+(S.mood?'':'disabled')+' onclick="go()">金額を選ぶ →</button>';
     }
@@ -524,8 +527,8 @@ function zakkaHtml(){
     h+='</div></div>';
 
   }
-  for(var i=0;i<zakka.length;i++){var z=zakka[i];h+='<div class="tile'+(S.zakka[z.id]?' on':'')+'" onclick="togZ(\''+z.id+'\')"><img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy"><div class="tname">'+(S.zakka[z.id]?'✓ ':'')+z.name+'</div><div class="tdesc">'+z.desc+'・+'+z.price+'円</div></div>';}
-  h+='</div><div class="pcnote">'+(pickOk()?'ハートのバルーンの写真は制作例です。お花とラッピングは季節や仕入れにより異なります。<br>':'')+'形や色は仕入れにより変わることがあります。</div></div>';
+  for(var i=0;i<zakka.length;i++){var z=zakka[i];h+='<div class="tile'+(S.zakka[z.id]?' on':'')+'" onclick="togZ(\''+z.id+'\')"'+(z.img2?' style="grid-column:1/-1"':'')+'>'+(z.img2?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy"><img class="timg" src="'+z.img2+'.jpg" alt="'+z.name+'（お花に挿した例）" loading="lazy"></div>':'<img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy">')+'<div class="tname">'+(S.zakka[z.id]?'✓ ':'')+z.name+'</div><div class="tdesc">'+z.desc+'・+'+z.price+'円</div></div>';}
+  h+='</div><div class="pcnote">'+(pickOk()?'ハートのバルーンの写真は制作例です。お花とラッピングは季節や仕入れにより異なります。<br>':'')+'お花に挿した写真は制作例です（お花は季節や仕入れにより異なります）。<br>形や色は仕入れにより変わることがあります。</div></div>';
   return h;
 }
 function togZ(id){if(S.zakka[id])delete S.zakka[id];else S.zakka[id]=true;render();}
