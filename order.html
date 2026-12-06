@@ -247,7 +247,7 @@ function renderCal(){
     var dstr=dateKey(dt);
     var isOpenEx=openExceptions.indexOf(dstr)!==-1;
     var isClosed=closedDates.indexOf(dstr)!==-1;
-    var disabled=dt<minDate||isClosed||(!isOpenEx&&(dow===0||dow===1||dow===2))||(S.item&&((S.item.from&&dstr<S.item.from)||(S.item.to&&dstr>S.item.to)));
+    var disabled=dt<minDate||isClosed||(!isOpenEx&&(dow===0||dow===1||dow===2))||(S.item&&((S.item.from&&dstr<S.item.from)||(S.item.to&&dstr>S.item.to)||(S.item.dates&&S.item.dates.indexOf(dstr)<0)));
     var sel=S.calDate&&S.calDate.getFullYear()===calYear&&S.calDate.getMonth()===calMonth&&S.calDate.getDate()===d;
     var cls='cal-day'+(dow===0?' sun':dow===6?' sat':'')+(disabled?' disabled':(sel?' on':''));
     if(disabled){
@@ -277,7 +277,7 @@ var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:nul
 var froms=['Instagram','Google（検索・マップ）','LINE','ホームページ','ご紹介','お店の前を通って','その他'];
 var zakka=[{id:'hb',name:'Happy Birthday',desc:'木のピック',price:400,img:'zakka-hb',img2:'zakka-hb-arrange'},{id:'ty',name:'Thank you',desc:'木のピック',price:400,img:'zakka-ty'},{id:'cg',name:'Congrats',desc:'木のピック',price:400,img:'zakka-cg'},{id:'shibab',name:'柴犬（茶）',desc:'マスコットのピック',price:980,img:'zakka-shiba-brown'},{id:'shibak',name:'柴犬（黒）',desc:'マスコットのピック',price:980,img:'zakka-shiba-black'}];
 var p1list=[{id:'gift',name:'ギフト'},{id:'self',name:'自宅用'}];
-var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'other',name:'その他'}];
+var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'lesson',name:'レッスン'},{id:'other',name:'その他'}];
 var kuyoC=[{id:'any',name:'おまかせ',desc:'色の入ったやさしい雰囲気'},{id:'white',name:'白系',desc:'白に淡い色が少し入ります'}];
 var styles=[{id:'bq',icon:'💐',name:'花束',desc:''},{id:'ba',icon:'🧺',name:'カゴアレンジ',desc:'アレンジメント'},{id:'st',icon:'🌷',name:'置くだけブーケ',desc:'スタンディング'},{id:'kumi',icon:'🌾',name:'組み束',desc:''}];
 // 色合いの出し方（12/5 まみさん）: 1/9まで 赤系（ひらひら）・イエロー系（ナチュラル）は出さない。12/24から1/9は おまかせだけ。1/10からは全部もどる
@@ -330,6 +330,8 @@ var starts=[
   {p:'xmas',name:'キャンドルリース',desc:'キャンドル4本付き・直径約40cm',price:'24,999円（税込）',img:'xmas-candle',months:[11,12],until:'2026-12-15',to:'2026-12-25',minDays:10,note:'キャンドルをお取り寄せするため、お受け取り日の10日前までにご予約ください（受付は12月15日まで）。お店でのお受け取りか、近くへのお届けになります。'},
   {p:'xmas',name:'飾りのパーツセット',desc:'松ぼっくりなど5つ・ワイヤー付き',price:'999円（税込）',img:'xmas-parts',months:[11,12],until:'2026-12-18',to:'2026-12-25',note:'松ぼっくりなどの飾りのパーツ5つのセットです。入るものは仕入れにより変わります。お店でのお受け取りになります。'},
   {p:'newyear',name:'年末のご挨拶（シクラメン）',desc:'ご予算に合わせてご用意します',price:'2,499円（税込）から',img:'nenmatsu-cyclamen',zakka:true,months:[11,12],until:'2026-12-12',from:'2026-12-23',to:'2026-12-29',note:'ご予算に合わせてご用意します（2,499円（税込）から）。ご予約は12月12日まで、お渡しは12月23日から29日です（お店の営業日）。'},
+  // レッスン（毎月入れかえ）dates＝レッスンの日だけ選べる／times＝時間／price2＝毎月の方の値段
+  {p:'lesson',name:'しめ縄レッスン',desc:'12月9日から18日・14:00から',price:'5,000円（税込）',price2:'4,500円（税込）',img:'lesson-2026-12',months:[11,12],until:'2026-12-18',dates:['2026-12-09','2026-12-10','2026-12-16','2026-12-17','2026-12-18'],times:['14:00から'],note:'福を迎える しめ縄レッスンです。1回 5,000円（税込）、毎月のレッスンにお越しの方は 4,500円（税込）。レッスンの日：12月9日（水）・10日（木）・16日（水）・17日（木）・18日（金）14:00から。'},
   {p:'newyear',s:'ba',name:'お正月のアレンジ',desc:'12月だけのご予約',img:'newyear-ba',month:12},
   {p:'cele',s:'bq',name:'花束',desc:'お祝い・ギフト',img:'style-bq'},
   {p:'cele',s:'ba',name:'カゴアレンジ',desc:'お祝い・ギフト',img:'style-ba'},
@@ -348,11 +350,12 @@ function visibleStarts(){
     if(!x.img) return false;
     if(tt==='kuyo') return x.p==='kuyo';
     if(tt==='newyear') return x.p==='newyear';
+    if(tt==='lesson') return x.p==='lesson';
     return true;
   });};
   var r=f(t); return r.length?r:f(null);
 }
-function pickStart(i){var x=visibleStarts()[i];S.purpose2=x.p;S.style=x.s||null;S.item=x.price?x:null;S.kuyo=x.p==='kuyo'?'any':null;S.mood=null;S.price=null;S.custPrice=x.price?x.name+' '+x.price:'';S.calDate=null;S.time=null;if(x.from){calYear=+x.from.slice(0,4);calMonth=+x.from.slice(5,7)-1;}else if(x.minDays){var md=new Date();md.setDate(md.getDate()+x.minDays);calYear=md.getFullYear();calMonth=md.getMonth();}S.step=x.price?6:x.p==='kuyo'?5:4;render();window.scrollTo(0,0);}
+function pickStart(i){var x=visibleStarts()[i];S.purpose2=x.p;S.style=x.s||null;S.item=x.price?x:null;S.kuyo=x.p==='kuyo'?'any':null;S.mood=null;S.price=null;S.custPrice=x.price?x.name+' '+x.price:'';S.calDate=null;S.time=null;if(x.dates){calYear=+x.dates[0].slice(0,4);calMonth=+x.dates[0].slice(5,7)-1;}else if(x.from){calYear=+x.from.slice(0,4);calMonth=+x.from.slice(5,7)-1;}else if(x.minDays){var md=new Date();md.setDate(md.getDate()+x.minDays);calYear=md.getFullYear();calMonth=md.getMonth();}S.step=x.price?6:x.p==='kuyo'?5:4;render();window.scrollTo(0,0);}
 // お供えは色合いの画面をとばす（ご予算の画面で おまかせ／白系 を切りかえ）。クリスマスの商品は日時の画面へ
 function so(){return S.item?[1,6,7]:S.purpose2==='kuyo'?[1,5,6,7]:[1,4,5,6,7];}
 function totalSteps(){return so().length-1;}
@@ -446,8 +449,11 @@ function render(){
   }else if(S.step===6){
     h='';
     if(S.item){h+='<div class="card" style="display:flex;gap:12px;align-items:center"><img src="'+S.item.img+'.jpg" alt="'+S.item.name+'" style="width:84px;height:84px;object-fit:cover;border-radius:8px;flex-shrink:0"><div><div class="tname" style="text-align:left">'+S.item.name+'</div><div style="font-size:14px;color:#5a4a3a;margin:2px 0 4px">'+S.item.price+'</div><div style="font-size:11px;color:#9a7060;line-height:1.7">'+S.item.note+'<br>写真は制作例です。お電話（093-967-8903）でもご予約いただけます。</div></div></div>';}
-    h+='<div class="card"><div class="sec">'+(S.item?'お受け取りの日を選んでください':'来店日を選んでください')+'</div>'+renderCal()+'<div class="tg">';
-    var times=['10:00〜11:00','11:00〜12:00','12:00〜13:00','13:00〜14:00','14:00〜15:00','15:00〜16:00','16:00〜17:00','17:00〜18:00'];
+    if(S.item&&S.item.price2){h+='<div class="card"><div class="sec">レッスンの値段</div><div class="chips">';
+      h+='<div class="chip'+(S.custPrice.indexOf(S.item.price2)<0?' on':'')+'" onclick="S.custPrice=S.item.name+\' \'+S.item.price;render()">はじめて・ときどき '+S.item.price+'</div>';
+      h+='<div class="chip'+(S.custPrice.indexOf(S.item.price2)>=0?' on':'')+'" onclick="S.custPrice=S.item.name+\' \'+S.item.price2+\'（毎月の方）\';render()">毎月のレッスンの方 '+S.item.price2+'</div></div></div>';}
+    h+='<div class="card"><div class="sec">'+(S.item&&S.item.dates?'レッスンの日を選んでください':S.item?'お受け取りの日を選んでください':'来店日を選んでください')+'</div>'+renderCal()+'<div class="tg">';
+    var times=(S.item&&S.item.times)?S.item.times.slice():['10:00〜11:00','11:00〜12:00','12:00〜13:00','13:00〜14:00','14:00〜15:00','15:00〜16:00','16:00〜17:00','17:00〜18:00'];
     var pcSel=S.calDate?partialClosedDates[dateKey(S.calDate)]:null;
     if(pcSel){ times=times.filter(function(t){return inHours(t,pcSel);}); }
     for(var i=0;i<times.length;i++){var t=times[i];h+='<div class="tb'+(S.time===t?' on':'')+'\" onclick="pickTime(\''+t+'\')">'+t+'</div>';}
@@ -460,9 +466,10 @@ function render(){
     h+='<input type="tel" placeholder="例：090-0000-0000" value="'+S.tel+'" oninput="S.tel=this.value">';
     h+='<label class="lbl">メールアドレス<span class="req">※必須</span></label>';
     h+='<input type="email" placeholder="例：hanako@example.com" value="'+S.email+'" oninput="S.email=this.value">';
+    if(S.purpose2!=='lesson'){
     h+='<label class="lbl">どなたへのお花ですか？</label><div class="chips">';
     h+='<div class="chip'+(S.use==='gift'?' on':'')+'" onclick="S.use=\'gift\';render()">ギフト（贈りもの）</div>';
-    h+='<div class="chip'+(S.use==='self'?' on':'')+'" onclick="S.use=\'self\';render()">ご自宅用</div></div>';
+    h+='<div class="chip'+(S.use==='self'?' on':'')+'" onclick="S.use=\'self\';render()">ご自宅用</div></div>';}
     h+='<label class="lbl">どこで pretty flower を知りましたか？（任意）</label><div class="chips">';
     for(var fi=0;fi<froms.length;fi++){h+='<div class="chip'+(S.from===froms[fi]?' on':'')+'" onclick="S.from=S.from===froms['+fi+']?null:froms['+fi+'];render()">'+froms[fi]+'</div>';}
     h+='</div>';
