@@ -222,6 +222,10 @@ var openExceptions=['2026-08-10','2026-08-11','2026-11-16','2026-11-17','2026-12
 var partialClosedDates={'2026-08-13':{closedFrom:'13:00',note:'8/13は午後休業のため、午前のみのご案内となります。'},'2026-11-16':{openFrom:'12:00',closedFrom:'16:00',note:'11/16は12:00〜16:00の営業です。'},'2026-11-17':{openFrom:'12:00',closedFrom:'16:00',note:'11/17は12:00〜16:00の営業です。'},'2026-11-19':{openFrom:'10:00',closedFrom:'13:00',note:'11/19は10:00〜13:00の営業です。'},'2027-01-10':{openFrom:'10:00',closedFrom:'12:00',note:'1/10は10:00〜12:00の営業です。'}}; // 一部時間帯のみ休業
 function pad2(n){return n<10?'0'+n:''+n;}
 function dateKey(dt){return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate());}
+var seijinUntil='2026-12-28';
+var seijinDates=['2027-01-09','2027-01-10'];
+var seijinNote='ご予約は12月28日まで。店頭でのお渡しは、1月9日（営業時間内）または1月10日10:00〜12:00です。お花はおまかせです。';
+function seijinToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function isOpenDay(dt){var k=dateKey(dt),w=dt.getDay();if(closedDates.indexOf(k)!==-1)return false;return openExceptions.indexOf(k)!==-1||!(w===0||w===1||w===2);}
 function renderCal(){
   var today=new Date();today.setHours(0,0,0,0);
@@ -268,6 +272,7 @@ function nextMonth(){calMonth++;if(calMonth>11){calMonth=0;calYear++;}render();}
 function inHours(t,pc){var s=t.split('〜')[0];return s>=(pc.openFrom||'00:00')&&s<(pc.closedFrom||'99:99');}
 function pickCalDate(y,m,d){
   S.calDate=new Date(y,m,d);S.date=S.calDate;
+  if(S.purpose2==='seijin') S.time=null;
   var pc=partialClosedDates[dateKey(S.calDate)];
   if(pc&&S.time&&!inHours(S.time,pc)){S.time=null;}
   render();
@@ -277,7 +282,7 @@ var S={step:1,use:null,purpose1:null,purpose2:null,kuyo:null,style:null,mood:nul
 var froms=['Instagram','Google（検索・マップ）','LINE','ホームページ','ご紹介','お店の前を通って','その他'];
 var zakka=[{id:'hb',name:'Happy Birthday',desc:'木のピック',price:400,img:'zakka-hb',img2:'zakka-hb-arrange'},{id:'ty',name:'Thank you',desc:'木のピック',price:400,img:'zakka-ty'},{id:'cg',name:'Congrats',desc:'木のピック',price:400,img:'zakka-cg'},{id:'shibab',name:'柴犬（茶）',desc:'マスコットのピック',price:980,img:'zakka-shiba-brown'},{id:'shibak',name:'柴犬（黒）',desc:'マスコットのピック',price:980,img:'zakka-shiba-black'}];
 var p1list=[{id:'gift',name:'ギフト'},{id:'self',name:'自宅用'}];
-var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'lesson',name:'レッスン'},{id:'other',name:'その他'}];
+var p2list=[{id:'cele',name:'お祝い・ギフト'},{id:'kuyo',name:'お供え'},{id:'newyear',name:'お正月'},{id:'xmas',name:'クリスマス'},{id:'lesson',name:'レッスン'},{id:'seijin',name:'成人式'},{id:'other',name:'その他'}];
 var kuyoC=[{id:'any',name:'おまかせ',desc:'色の入ったやさしい雰囲気'},{id:'white',name:'白系',desc:'白に淡い色が少し入ります'}];
 var styles=[{id:'bq',icon:'💐',name:'花束',desc:''},{id:'ba',icon:'🧺',name:'カゴアレンジ',desc:'アレンジメント'},{id:'st',icon:'🌷',name:'置くだけブーケ',desc:'スタンディング'},{id:'kumi',icon:'🌾',name:'組み束',desc:''}];
 // 色合いの出し方（12/5 まみさん）: 1/9まで 赤系（ひらひら）・イエロー系（ナチュラル）は出さない。12/24から1/9は おまかせだけ。1/10からは全部もどる
@@ -324,6 +329,9 @@ var days=['日','月','火','水','木','金','土'];
 function purpose(){return S.purpose2;}
 // 最初の写真（押すと用途とスタイルがいっしょに決まる）。お正月は12月だけ・写真ができたら photo を入れる
 var starts=[
+  {p:'seijin',s:'st',name:'置くだけブーケ S（Congratsピック込み）',price:'3,999円（税込）',img:'seijinshiki/img/red',zakka:true,dates:seijinDates,note:seijinNote},
+  {p:'seijin',s:'st',name:'置くだけブーケ M（Congratsピック込み）',price:'4,999円（税込）',img:'seijinshiki/img/hero',zakka:true,dates:seijinDates,note:seijinNote},
+  {p:'seijin',s:'bq',name:'大きな花束',price:'8,999円（税込）',img:'seijinshiki/img/large',zakka:true,dates:seijinDates,note:seijinNote},
   // クリスマス（11・12月だけ・値段が決まっている商品。押すとすぐ日時の画面へ）until＝この日まで出す／from・to＝お渡しできる日／minDays＝何日前までにご予約
   {p:'xmas',name:'グリーンリース',desc:'手作りの生のリース',price:'5,899円（税込）',img:'xmas-wreath',months:[11,12],until:'2026-12-18',to:'2026-12-25',note:'常緑樹のグリーンでお作りする、手作りの生のリースです。'},
   {p:'xmas',name:'常緑樹のクリスマスアレンジメント',desc:'器ごと飾れます',price:'4,499円（税込）',img:'xmas-green',zakka:true,months:[11,12],until:'2026-12-18',from:'2026-12-22',to:'2026-12-25',note:'ご予約は12月18日まで、お渡しは12月22日から25日です（お店の営業日）。'},
@@ -345,7 +353,10 @@ var starts=[
 ];
 function visibleStarts(){
   var m=new Date().getMonth()+1, t=(location.search.match(/[?&]t=([a-z]+)/)||[])[1];
+  var today=seijinToday();
   var f=function(tt){return starts.filter(function(x){
+    if(x.p==='seijin') return (!tt||tt==='seijin')&&today>='2026-12-01'&&today<=seijinUntil;
+    if(tt==='seijin') return false;
     if(x.month&&x.month!==m) return false;
     if(x.months&&x.months.indexOf(m)<0) return false;
     if(x.until&&dateKey(new Date())>x.until) return false;
@@ -355,9 +366,9 @@ function visibleStarts(){
     if(tt==='lesson') return x.p==='lesson';
     return true;
   });};
-  var r=f(t); return r.length?r:f(null);
+  var r=f(t); return r.length||t==='seijin'?r:f(null);
 }
-function pickStart(i){var x=visibleStarts()[i];S.purpose2=x.p;S.style=x.s||null;S.item=x.price?x:null;S.kuyo=x.p==='kuyo'?'any':null;S.mood=null;S.price=null;S.custPrice=x.price?x.name+' '+x.price:'';S.calDate=null;S.time=null;if(x.dates){calYear=+x.dates[0].slice(0,4);calMonth=+x.dates[0].slice(5,7)-1;}else if(x.from){calYear=+x.from.slice(0,4);calMonth=+x.from.slice(5,7)-1;}else if(x.minDays){var md=new Date();md.setDate(md.getDate()+x.minDays);calYear=md.getFullYear();calMonth=md.getMonth();}S.step=x.price?6:x.p==='kuyo'?5:4;render();window.scrollTo(0,0);}
+function pickStart(i){var x=visibleStarts()[i];if(!x)return;if(x.p==='seijin'||S.purpose2==='seijin'){S.pick=null;S.zakka={};}S.purpose2=x.p;S.style=x.s||null;S.item=x.price?x:null;S.kuyo=x.p==='kuyo'?'any':null;S.mood=null;S.price=null;S.custPrice=x.price?x.name+' '+x.price:'';S.calDate=null;S.time=null;if(x.dates){calYear=+x.dates[0].slice(0,4);calMonth=+x.dates[0].slice(5,7)-1;}else if(x.from){calYear=+x.from.slice(0,4);calMonth=+x.from.slice(5,7)-1;}else if(x.minDays){var md=new Date();md.setDate(md.getDate()+x.minDays);calYear=md.getFullYear();calMonth=md.getMonth();}S.step=x.price?6:x.p==='kuyo'?5:4;render();window.scrollTo(0,0);}
 // お供えは色合いの画面をとばす（ご予算の画面で おまかせ／白系 を切りかえ）。クリスマスの商品は日時の画面へ
 function so(){return S.item?[1,6,7]:S.purpose2==='kuyo'?[1,5,6,7]:[1,4,5,6,7];}
 function totalSteps(){return so().length-1;}
@@ -377,10 +388,12 @@ function render(){
   var h='';
 
   if(S.step===1){
-    var vs=visibleStarts();
-    h='<div class="card"><div class="sec">どんなお花にしますか？</div><div class="g2">';
+    var vs=visibleStarts(),seijinOnly=new URLSearchParams(location.search).get('t')==='seijin';
+    h='<div class="card"><div class="sec">'+(seijinOnly?'成人式のお花':'どんなお花にしますか？')+'</div>';
+    if(seijinOnly) h+='<p class="pcnote">'+(vs.length?seijinNote:seijinToday()>seijinUntil?'成人式のお花のご予約受付は終了しました。':'成人式のお花の受付期間外です。')+'</p>';
+    h+='<div class="g2">';
     for(var i=0;i<vs.length;i++){var x=vs[i];h+='<div class="tile'+(S.purpose2===x.p&&S.style===x.s?' on':'')+'\" onclick="pickStart('+i+')"><img class="timg" src="'+x.img+'.jpg" alt="'+x.name+'"><div class="tname">'+x.name+'</div>'+(x.desc?'<div class="tdesc">'+x.desc+'</div>':'')+(x.price?'<div class="tdesc" style="color:#5a4a3a;font-weight:500">'+x.price+'</div>':'')+'</div>';}
-    h+='</div><div class="pcnote">写真を押すと、色合い・ご予算の写真に進みます。写真は制作例です。花材・器は季節や仕入れにより異なります。</div></div>';
+    h+='</div><div class="pcnote">'+(seijinOnly?(vs.length?'写真を押すとお受け取り日時を選べます。':''):'写真を押すと、色合い・ご予算の写真に進みます。')+'写真は制作例です。花材・器は季節や仕入れにより異なります。</div></div>';
     if(/[?&]t=/.test(location.search)) h+='<a class="bbk" style="display:block;text-align:center;text-decoration:none" href="order.html">ほかのお花も見る</a>';
 
   }else if(S.step===2){
@@ -454,9 +467,13 @@ function render(){
     if(S.item&&S.item.price2){h+='<div class="card"><div class="sec">レッスンの値段</div><div class="chips">';
       h+='<div class="chip'+(S.custPrice.indexOf(S.item.price2)<0?' on':'')+'" onclick="S.custPrice=S.item.name+\' \'+S.item.price;render()">はじめて・ときどき '+S.item.price+'</div>';
       h+='<div class="chip'+(S.custPrice.indexOf(S.item.price2)>=0?' on':'')+'" onclick="S.custPrice=S.item.name+\' \'+S.item.price2+\'（毎月の方）\';render()">毎月のレッスンの方 '+S.item.price2+'</div></div></div>';}
-    h+='<div class="card"><div class="sec">'+(S.item&&S.item.dates?'レッスンの日を選んでください':S.item?'お受け取りの日を選んでください':'来店日を選んでください')+'</div>'+renderCal()+'<div class="tg">';
+    h+='<div class="card"><div class="sec">'+(S.purpose2==='lesson'&&S.item&&S.item.dates?'レッスンの日を選んでください':S.item?'お受け取りの日を選んでください':'来店日を選んでください')+'</div>'+renderCal()+'<div class="tg">';
     var times=(S.item&&S.item.times)?S.item.times.slice():['10:00〜11:00','11:00〜12:00','12:00〜13:00','13:00〜14:00','14:00〜15:00','15:00〜16:00','16:00〜17:00','17:00〜18:00'];
     var pcSel=S.calDate?partialClosedDates[dateKey(S.calDate)]:null;
+    if(S.purpose2==='seijin') times=S.calDate?times.filter(function(t){
+      var day=dateKey(S.calDate);
+      return day===seijinDates[0]?inHours(t,{openFrom:'11:00',closedFrom:'16:00'}):day===seijinDates[1]&&inHours(t,{openFrom:'10:00',closedFrom:'12:00'});
+    }):[];
     if(pcSel){ times=times.filter(function(t){return inHours(t,pcSel);}); }
     for(var i=0;i<times.length;i++){var t=times[i];h+='<div class="tb'+(S.time===t?' on':'')+'\" onclick="pickTime(\''+t+'\')">'+t+'</div>';}
     h+='</div></div>';
@@ -480,7 +497,7 @@ function render(){
     h+='<div class="oi'+(S.card?' on':'')+'\" onclick="tog(\'card\')"><div class="chk'+(S.card?' on':'')+'\">'+(S.card?'✓':'')+'</div><div><div style="font-size:13px">メッセージカード（無料）</div><div style="font-size:11px;color:#a08878">必要な場合は備考にご記入ください</div></div></div>';
     h+='</div>';
     h+='<label class="lbl">その他のご希望・メッセージカードの内容（任意）</label>';
-    h+='<textarea placeholder="色のご希望、メッセージカードの内容など" oninput="S.note=this.value">'+S.note+'</textarea>';
+    h+='<textarea placeholder="'+(S.purpose2==='seijin'?'メッセージカードの内容など':'色のご希望、メッセージカードの内容など')+'" oninput="S.note=this.value">'+S.note+'</textarea>';
     h+='</div>';
     h+='<button class="btn" id="nextBtn" onclick="tryNext()">内容を確認する →</button>';
     h+='<button class="bbk" onclick="back()">← もどる</button>';
@@ -527,8 +544,9 @@ function selP1(v){S.purpose1=v;S.purpose2=null;S.step=2;render();}
 function selP2(v){S.purpose2=v;S.purpose1=null;S.kuyo=null;S.style=null;S.mood=null;render();}
 function tog(k){S[k]=!S[k];render();}
 function pickOk(){return S.style==='bq'&&S.purpose2!=='kuyo';}
+function availableZakka(){return S.purpose2==='seijin'?zakka.filter(function(z){return z.id==='ty'||z.id==='cg'||z.id==='hb';}):zakka;}
 function zakkaHtml(){
-  var h='<div class="card"><div class="sec">雑貨を添える（お好みで・税込）</div><div style="font-size:12px;color:#a08878;margin:-4px 0 10px">'+(S.item?'Thank you などを添えて、メッセージの代わりに。':'お誕生日・お祝い・成人式・卒業式・入学式などに。')+'いくつでも選べます。なしでも大丈夫です。</div><div class="g2">';
+  var h='<div class="card"><div class="sec">雑貨を添える（お好みで・税込）</div><div style="font-size:12px;color:#a08878;margin:-4px 0 10px">'+(S.item?'Thank you などを添えて、メッセージの代わりに。':'お誕生日・お祝い・成人式・卒業式・入学式などに。')+(S.purpose2==='seijin'?'追加の木のピックは1本まで選べます。':'いくつでも選べます。なしでも大丈夫です。')+'</div><div class="g2">';
   if(pickOk()){
     h+='<div class="tile'+(S.pick?' on':'')+'" style="grid-column:1/-1;cursor:default"><div class="tname">ハートのバルーン</div><div class="tdesc" style="margin-bottom:8px">+500円・花束だけ・写真を押して色を選んでください</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
     var hc=[{id:'pink',name:'ピンク',img:'zakka-heart-pink'},{id:'blue',name:'ブルー',img:'zakka-heart-blue'}];
@@ -536,18 +554,25 @@ function zakkaHtml(){
     h+='</div></div>';
 
   }
-  for(var i=0;i<zakka.length;i++){var z=zakka[i];h+='<div class="tile'+(S.zakka[z.id]?' on':'')+'" onclick="togZ(\''+z.id+'\')"'+(z.img2?' style="grid-column:1/-1"':'')+'>'+(z.img2?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy"><img class="timg" src="'+z.img2+'.jpg" alt="'+z.name+'（お花に挿した例）" loading="lazy"></div>':'<img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy">')+'<div class="tname">'+(S.zakka[z.id]?'✓ ':'')+z.name+'</div><div class="tdesc">'+z.desc+'・+'+z.price+'円</div></div>';}
+  for(var i=0,opts=availableZakka();i<opts.length;i++){var z=opts[i];h+='<div class="tile'+(S.zakka[z.id]?' on':'')+'" onclick="togZ(\''+z.id+'\')"'+(z.img2?' style="grid-column:1/-1"':'')+'>'+(z.img2?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy"><img class="timg" src="'+z.img2+'.jpg" alt="'+z.name+'（お花に挿した例）" loading="lazy"></div>':'<img class="timg" src="'+z.img+'.jpg" alt="'+z.name+'" loading="lazy">')+'<div class="tname">'+(S.zakka[z.id]?'✓ ':'')+z.name+'</div><div class="tdesc">'+z.desc+'・+'+z.price+'円</div></div>';}
   h+='</div><div class="pcnote">'+(pickOk()?'ハートのバルーンの写真は制作例です。お花とラッピングは季節や仕入れにより異なります。<br>':'')+'お花に挿した写真は制作例です（お花は季節や仕入れにより異なります）。<br>形や色は仕入れにより変わることがあります。</div></div>';
   return h;
 }
-function togZ(id){if(S.zakka[id])delete S.zakka[id];else S.zakka[id]=true;render();}
-function zakkaSum(){var t=0;if(pickOk()&&S.pick)t+=500;if(S.purpose2!=='kuyo'&&(!S.item||S.item.zakka)){for(var i=0;i<zakka.length;i++){if(S.zakka[zakka[i].id])t+=zakka[i].price;}}return t;}
+function togZ(id){if(S.zakka[id])delete S.zakka[id];else {if(S.purpose2==='seijin')S.zakka={};S.zakka[id]=true;}render();}
+function zakkaSum(){var t=0;if(pickOk()&&S.pick)t+=500;if(S.purpose2!=='kuyo'&&(!S.item||S.item.zakka)){for(var i=0,opts=availableZakka();i<opts.length;i++){if(S.zakka[opts[i].id])t+=opts[i].price;}}return t;}
 function totalStr(bs){var zs=zakkaSum();if(!zs)return bs;var m=String(bs).match(/([\d,]+)円/);if(!m)return bs+'＋雑貨 '+zs.toLocaleString()+'円';var b=+m[1].replace(/,/g,'');return (b+zs).toLocaleString()+'円'+(/から/.test(bs)?'から':'')+'<div style="font-size:11px;color:#a08878;font-weight:400">お花 '+b.toLocaleString()+'円＋雑貨 '+zs.toLocaleString()+'円</div>';}
-function zakkaList(){var a=[];if(pickOk()&&S.pick)a.push('ハートのバルーン '+(S.pick==='pink'?'ピンク':'ブルー')+'（+500円）');if(S.purpose2!=='kuyo'&&(!S.item||S.item.zakka)){for(var i=0;i<zakka.length;i++){var z=zakka[i];if(S.zakka[z.id])a.push(z.name+'（+'+z.price+'円）');}}return a;}
+function zakkaList(){var a=[];if(pickOk()&&S.pick)a.push('ハートのバルーン '+(S.pick==='pink'?'ピンク':'ブルー')+'（+500円）');if(S.purpose2!=='kuyo'&&(!S.item||S.item.zakka)){for(var i=0,opts=availableZakka();i<opts.length;i++){var z=opts[i];if(S.zakka[z.id])a.push(z.name+'（+'+z.price+'円）');}}return a;}
 function go(){var o=so(),i=o.indexOf(S.step);S.step=o[i+1]||S.step+1;render();window.scrollTo(0,0);}
 function back(){var o=so(),i=o.indexOf(S.step);S.step=i>0?o[i-1]:1;render();window.scrollTo(0,0);}
 
+function seijinExpired(){
+  if(S.purpose2!=='seijin'||seijinToday()<=seijinUntil)return false;
+  alert('成人式のお花のご予約受付は終了しました。');
+  S.step=1;S.item=null;S.purpose2=null;S.pick=null;S.zakka={};render();
+  return true;
+}
 function tryNext(){
+  if(seijinExpired())return;
   if(!S.name.trim()){alert('お名前をご入力ください');return;}
   if(!S.tel.trim()){alert('電話番号をご入力ください');return;}
   if(!S.email.trim()){alert('メールアドレスをご入力ください');return;}
@@ -557,6 +582,7 @@ function tryNext(){
 }
 
 function sendForm(){
+  if(seijinExpired())return;
   var btn=document.getElementById('sbtn');
   btn.textContent='送信中…';
   btn.disabled=true;

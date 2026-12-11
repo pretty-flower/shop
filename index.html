@@ -345,6 +345,7 @@
   </header>
 <style>
 .season{margin-top:73px;padding:14px max(3vw,12px) 0}
+.season + .season{margin-top:0}
 .season a{position:relative;display:flex;align-items:center;min-height:clamp(220px,34vw,380px);overflow:hidden;text-decoration:none;color:#faf7f2;border:1px solid #c9a84c}
 .season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .season a::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(45,31,20,.72),rgba(45,31,20,.35) 60%,rgba(45,31,20,.1))}
@@ -356,14 +357,16 @@
 .season + .hero{padding-top:28px}
 </style>
 <section class="season" data-end="2027-02-28" aria-label="いまの季節"><a href="winter/"><img src="winter/atelier-bg.jpg" alt=""><span class="season-txt"><span class="season-sub">いまの季節</span><strong class="season-ttl">冬の花じたく</strong><span class="season-desc">リース・シクラメン・お正月のお花と飾り・しめ縄レッスン</span><span class="season-btn">詳細はこちら →</span></span></a></section>
+<section class="season" data-start="2026-12-26" data-end="2027-01-10" hidden aria-label="成人式の特集"><a href="seijinshiki/"><img src="seijinshiki/img/hero.jpg" alt=""><span class="season-txt"><span class="season-sub">成人式の特集</span><strong class="season-ttl">成人式のお花</strong><span class="season-desc">二十歳の門出に、晴れ着に映えるブーケを。</span><span class="season-btn">詳細はこちら →</span></span></a></section>
 <script>
 (()=>{const h=document.querySelector('header'),s=document.querySelector('.season');if(!h||!s)return;const f=()=>{s.style.marginTop=h.offsetHeight+'px'};f();addEventListener('resize',f);addEventListener('load',f);})();
 </script>
 <script>
 (() => {
   const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-  document.querySelectorAll('[data-end]').forEach(section => {
-    if (today > section.dataset.end) section.hidden = true;
+  document.querySelectorAll('[data-start], [data-end]').forEach(section => {
+    const {start, end} = section.dataset;
+    section.hidden = Boolean((start && today < start) || (end && today > end));
   });
 })();
 </script>
