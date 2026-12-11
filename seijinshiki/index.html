@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成人式のお花｜pretty flower 北九州市戸畑区の花屋</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--ivory:#fbf8f2; --paper:#f5efe4; --ink:#3a2e24; --sub:#7a6a5a;
+--gold:#b08d4a; --gold-l:#d6bd84; --gold-d:#8a6a2e; --line:#e4d6b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:"Shippori Mincho",serif;line-height:1.9;font-size:15px;padding-bottom:76px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.18em;color:var(--gold);font-size:13px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.euca{position:absolute;right:2px;top:50%;transform:translateY(-50%);height:80%;opacity:.85;pointer-events:none}
+#flow .wrap,#faq .wrap{border:1px solid rgba(176,138,60,.5);padding:38px 30px;background:rgba(255,255,255,.38)}
+.leaf{position:absolute;pointer-events:none;opacity:.9;z-index:0}
+.leaf-a{top:-14px;right:16px;height:132px;transform:rotate(16deg)}
+.leaf-b{bottom:-10px;left:12px;height:118px;transform:rotate(168deg)}
+@media(max-width:760px){.leaf{height:88px}}
+@media(max-width:760px){.euca{display:none}}
+section{padding:64px 0}
+h2{font-weight:500;font-size:22px;letter-spacing:.12em;margin:4px 0 28px}
+h2::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin-top:14px}
+.center{text-align:center}.center h2::after{margin-left:auto;margin-right:auto}
+
+header{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+header.logo{font-size:19px;letter-spacing:.14em;color:var(--gold-d)}
+header nav{display:flex;gap:18px;font-size:13px}
+header nav a:hover{color:var(--gold-d)}
+@media(max-width:760px){header nav{display:none}}
+
+.hero{position:sticky;top:0;z-index:0;height:min(86vh,680px);overflow:hidden}
+.ph a,.hero>a,.band>a{display:block;height:100%}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+main{position:relative;z-index:1}
+main section{position:relative;z-index:1;background:var(--ivory)}
+main section.bg-paper{background:var(--paper)}
+main>section:first-of-type{background:rgba(251,248,242,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+main section::before{content:"";position:absolute;top:0;left:0;right:0;height:38px;background:linear-gradient(to bottom,rgba(251,248,242,0),rgba(251,248,242,.85));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);pointer-events:none}
+main section.bg-paper::before{background:linear-gradient(to bottom,rgba(246,240,228,0),rgba(246,240,228,.85))}
+footer{position:relative;z-index:1;background:var(--ivory)}
+main section,footer{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27150%27%20height%3D%27150%27%20viewBox%3D%270%200%20150%20150%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2740%27%20r%3D%272%27%20fill%3D%27%23b08a3c%27%20fill-opacity%3D%270.10%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27105%27%20r%3D%272%27%20fill%3D%27%23b08a3c%27%20fill-opacity%3D%270.10%27%2F%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%2725%27%20r%3D%271.4%27%20fill%3D%27%23b08a3c%27%20fill-opacity%3D%270.08%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%27128%27%20r%3D%271.4%27%20fill%3D%27%23b08a3c%27%20fill-opacity%3D%270.08%27%2F%3E%3C%2Fsvg%3E");animation:flowpat 55s linear infinite}
+@keyframes flowpat{to{background-position:340px 0}}
+main section::after{content:"";position:absolute;left:0;top:0;width:180px;height:180px;background:url("img/deco-lace.png") no-repeat left top/contain;opacity:.85;pointer-events:none}
+.band{position:sticky;top:0;z-index:0;height:72vh;overflow:hidden;background:var(--paper)}
+.band img{width:100%;height:100%;object-fit:contain;object-position:center}
+.hero::after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,14,.05) 30%,rgba(30,22,14,.76))}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid rgba(216,183,106,.75);outline:1px solid rgba(216,183,106,.35);outline-offset:4px;z-index:1;pointer-events:none}
+.hero-txt{position:absolute;left:0;right:0;bottom:44px;z-index:2;color:#fff;text-align:center;padding:0 20px;text-shadow:0 1px 10px rgba(30,22,14,.55)}
+.hero-txt{pointer-events:none}.hero-txt a{pointer-events:auto}
+.hero-txt .en{color:#f3d9a0;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:.18em}
+.hero-txt h1{font-weight:500;font-size:clamp(24px,5.4vw,40px);letter-spacing:.14em;margin:8px 0 6px}
+.hero-txt p{font-size:14px;letter-spacing:.08em}
+.hero-btns{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 26px;border:1px solid var(--gold);font-size:14px;letter-spacing:.1em;transition:.2s}
+.btn.fill{background:var(--gold);color:#fff}
+.btn.fill:hover{background:var(--gold-d)}
+.btn.line{color:#fff;border-color:rgba(255,255,255,.8)}
+.btn.dark{color:var(--gold-d)}
+.btn.dark:hover{background:var(--gold);color:#fff}
+
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reason{background:#fff;border:1px solid var(--line);padding:28px 22px;text-align:center}
+.reason.num{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);line-height:1}
+.reason h3{font-weight:500;font-size:17px;margin:12px 0 8px;letter-spacing:.08em}
+.reason p{font-size:13.5px;color:var(--sub);text-align:left}
+@media(max-width:760px){.reasons{grid-template-columns:1fr}}
+
+.recos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reco{background:#fff;border:1px solid #e0cd9d;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(216,183,106,.45);display:flex;flex-direction:column}
+.reco .ph{aspect-ratio:4/5;overflow:hidden;position:relative;border-radius:999px 999px 0 0}
+.reco .ph img{width:100%;height:100%;object-fit:cover;object-position:center 25%;transition:transform.5s}
+.reco:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(176,141,74,.92);color:#fff;font-size:11px;padding:2px 10px;letter-spacing:.08em;white-space:nowrap}
+.reco .bd{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column}
+.reco h3{font-weight:500;font-size:16px;letter-spacing:.06em}
+.reco p{font-size:12.5px;color:var(--sub);margin:4px 0 10px;flex:1}
+.reco .go{font-size:13px;color:var(--gold-d);border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:900px){.recos{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+.bg-paper{background:var(--paper)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.opt{text-align:center}
+.opt .ph{aspect-ratio:1/1;overflow:hidden;border:1px solid #e0cd9d;border-radius:999px 999px 0 0}
+.opt img{width:100%;height:100%;object-fit:cover}
+.opt p{font-size:12.5px;color:var(--sub);margin-top:8px}
+.opt b{display:block;color:var(--ink);font-weight:500;font-size:13.5px}
+@media(max-width:760px){.opts{grid-template-columns:repeat(2,1fr)}}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:f}
+.step{text-align:center;padding:10px 18px;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;right:-6px;top:34px;width:12px;height:12px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
+.step .circle{width:68px;height:68px;border-radius:50%;border:1px solid var(--gold);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold)}
+.step h3{font-weight:500;font-size:16px}
+.step p{font-size:13px;color:var(--sub);margin-top:4px}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:18px}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%) rotate(135deg)}}
+
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process .ph{aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 0 0}
+.process img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.process p{font-size:13px;color:var(--sub);margin-top:8px;text-align:center}
+@media(max-width:760px){.process{grid-template-columns:1fr}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;list-style:none;font-size:15px;display:flex;gap:10px}
+summary::before{content:"Q";font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:18px;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+details p{font-size:13.5px;color:var(--sub);padding:8px 0 0 22px}
+
+.info dl{display:grid;grid-template-columns:7em 1fr;gap:10px 12px;font-size:14px}
+.info dt{color:var(--gold-d)}
+.shops{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.shops a{font-size:12.5px;border:1px solid var(--line);padding:5px 12px;background:#fff}
+.shops a:hover{border-color:var(--gold)}
+
+footer{text-align:center;font-size:12px;color:var(--sub);padding:30px 20px;border-top:1px solid var(--line)}
+
+.fixbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:2fr 1fr 1fr;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(58,46,36,.08)}
+.fixbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;font-size:12px;letter-spacing:.06em}
+.fixbar a b{font-weight:500;font-size:15px}
+.fixbar .rsv{background:var(--gold);color:#fff}
+.fixbar .tel{border-right:1px solid var(--line)}
+.fixbar .line{color:#06a64a}
+@media(min-width:900px){.fixbar{left:auto;right:20px;bottom:20px;width:420px;border:1px solid var(--line)}body{padding-bottom:0}}
+
+.price{font-size:26px;letter-spacing:.08em}
+.price small{font-size:13px;color:var(--sub)}
+[data-end][hidden], [data-start][hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<a class="logo" href="https://pretty-flower.github.io/shop/">pretty flower</a>
+<nav>
+<a href="#about">成人式のお花</a>
+<a href="#style">作品例</a>
+<a href="#flow">ご予約の流れ</a>
+<a href="#faq">よくあるご質問</a>
+<a href="#access">アクセス</a>
+</nav>
+</div>
+</header>
+
+<!-- 1. 大きな写真と一言 -->
+<section class="hero" id="top" style="padding:0">
+<a href="../order.html?t=seijin"><img src="img/hero.jpg" alt="成人式の置くだけブーケ（バルーン付き）"></a>
+<div class="hero-txt">
+<p class="en">成人式特集</p>
+<h1>二十歳の門出に、晴れ着に映えるお花を</h1>
+<p>置くだけで飾れるブーケを、ひとつずつ手作りします。</p>
+<div class="hero-btns">
+<a class="btn fill" href="../order.html?t=seijin">来店予約をする</a>
+<a class="btn line" href="#style">作品例を見る</a>
+</div>
+</div>
+</section>
+
+<main>
+<!-- 2. 成人式のお花について -->
+<section id="about">
+<img class="euca" src="img/deco-euca.png" alt="">
+<div class="wrap center">
+<p class="en">FOR YOUR SPECIAL DAY</p>
+<h2>成人式のお花、3つのこと</h2>
+<div class="reasons">
+<div class="reason">
+<div class="num">01</div>
+<h3>置くだけで、そのまま飾れる</h3>
+<p>置くだけで、そのまま飾れるブーケです。式のあとは、お部屋でも楽しめます。</p>
+</div>
+<div class="reason">
+<div class="num">02</div>
+<h3>写真に映える、バルーン付きも</h3>
+<p>ハートのバルーンを追加すると、前撮りや当日の写真がぐっと華やかに。</p>
+</div>
+<div class="reason">
+<div class="num">03</div>
+<h3>晴れ着の雰囲気に合わせて</h3>
+<p>季節のお花で、晴れ着に合う雰囲気にお作りします。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. 作品例 -->
+<section id="style" class="bg-paper">
+<div class="wrap">
+<p class="en">STYLES</p>
+<h2>作品例</h2>
+<div class="recos">
+<div class="reco">
+<div class="ph"><a href="../order.html?t=seijin"><img src="img/red.jpg" alt="成人式の置くだけブーケの制作例1"></a></div>
+<div class="bd"><h3>凛としたブーケ</h3><p>晴れ着に華やかさを添える制作例です。</p></div>
+</div>
+<div class="reco">
+<div class="ph"><a href="../order.html?t=seijin"><img src="img/white.jpg" alt="成人式の置くだけブーケの制作例2"></a></div>
+<div class="bd"><h3>上品なブーケ</h3><p>晴れ着にそっと寄り添う、すっきりとした仕立てです。</p></div>
+</div>
+<div class="reco">
+<div class="ph"><a href="../order.html?t=seijin"><img src="img/yellow.jpg" alt="成人式の置くだけブーケの制作例3"></a></div>
+<div class="bd"><h3>明るい雰囲気のブーケ</h3><p>記念写真に華やかさを添えます。</p></div>
+</div>
+<div class="reco">
+<div class="ph"><a href="../order.html?t=seijin"><img src="img/balloon-close.jpg" alt="ハートバルーン付きの置くだけブーケ"></a></div>
+<div class="bd"><h3>バルーン付き</h3><p>ハートのバルーンを付けた、写真映えする形です。</p></div></div>
+<div class="reco"><div class="ph"><a href="../order.html?t=seijin"><img src="img/large.jpg" alt="大きな花束"></a></div><div class="bd"><h3>大きな花束</h3><p>ご家族からのお祝いに。抱えるほどの大きな花束です。</p></div>
+</div>
+</div>
+<p class="note" style="margin-top:22px">写真は制作例です。季節のお花で、晴れ着に合う雰囲気にお作りします。</p>
+<h3 style="text-align:center;font-weight:500;letter-spacing:.12em;margin:38px 0 18px">付けられます</h3>
+<div class="opts">
+<div class="opt"><div class="ph"><a href="../order.html?t=seijin"><img src="img/pick-congrats.jpg" alt="Congratsの木のピック"></a></div><p><b>Congratsピック</b></p></div>
+<div class="opt"><div class="ph"><a href="../order.html?t=seijin"><img src="img/pick-thanks.jpg" alt="Thank youの木のピック"></a></div><p><b>Thank youピック</b></p></div>
+<div class="opt"><div class="ph"><a href="../order.html?t=seijin"><img src="img/balloon.jpg" alt="ハートバルーンの制作例1"></a></div><p><b>ハートバルーン</b></p></div>
+<div class="opt"><div class="ph"><a href="../order.html?t=seijin"><img src="img/balloon-blue.jpg" alt="ハートバルーンの制作例2"></a></div><p><b>ハートバルーンの別例</b></p></div>
+</div>
+</div>
+</section>
+
+<div class="band"><a href="../order.html?t=seijin"><img src="img/balloon.jpg" alt="ハートのバルーン"></a></div>
+
+<!-- 4. 作る過程 -->
+<section id="process">
+<div class="wrap">
+<p class="en">HANDMADE</p>
+<h2>ひとつずつ、手作りです</h2>
+<div class="process">
+<div><div class="ph"><a href="../order.html?t=seijin"><img src="img/process1.jpg" alt="その日のお花を選ぶところ"></a></div><p>その日にいちばんきれいなお花を選びます</p></div>
+<div><div class="ph"><a href="../order.html?t=seijin"><img src="img/process3.jpg" alt="お花を組み上げるところ"></a></div><p>国家検定フラワー装飾士の店主が組み上げます</p></div>
+<div><div class="ph"><a href="../order.html?t=seijin"><img src="img/process2.jpg" alt="ラッピングをするところ"></a></div><p>ラッピングまで、心を込めて</p></div>
+</div>
+</div>
+</section>
+
+<!-- 5. ご予約の流れ -->
+<section id="flow" class="bg-paper">
+<img class="leaf leaf-a" src="img/deco-euca.png" alt="">
+<img class="leaf leaf-b" src="img/deco-euca.png" alt="">
+<div class="wrap center">
+<p class="en">HOW TO ORDER</p>
+<h2>ご予約の流れ</h2>
+<p data-start="2026-12-29" hidden>成人式のお花のご予約受付は終了しました。</p>
+<div class="flow" data-end="2027-01-10">
+<div class="step"><div class="circle">1</div><h3>来店予約</h3><p><span data-end="2026-12-28">ご予約は12月28日まで。</span>受け取り日をお選びください。</p></div>
+<div class="step"><div class="circle">2</div><h3>お作りする</h3><p>受け取り日に合わせて、店主がひとつずつお作りします。</p></div>
+<div class="step" data-end="2027-01-10"><div class="circle">3</div><h3>お渡し</h3><p>前日1月9日か、成人式当日1月10日の10:00〜12:00にお店で。</p></div>
+</div>
+<p style="margin-top:24px">詳細は来店予約でご確認ください</p>
+<a class="btn dark" href="../order.html?t=seijin" style="margin-top:16px">来店予約のページへ →</a>
+</div>
+</section>
+
+<!-- 6. よくあるご質問・お店の情報 -->
+<section id="faq">
+<img class="leaf leaf-a" src="img/deco-euca.png" alt="">
+<img class="leaf leaf-b" src="img/deco-euca.png" alt="">
+<div class="wrap two">
+<div>
+<p class="en">FAQ</p>
+<h2>よくあるご質問</h2>
+<details data-end="2026-12-28"><summary>予約はいつまでですか？</summary><p>12月28日までです。お花の仕入れの都合で、早めのご予約をお願いしています。</p></details>
+<details data-end="2027-01-10"><summary>受け取りはいつできますか？</summary><p>前日の1月9日（営業時間内）か、成人式当日の1月10日 10:00〜12:00にお店でお渡しします。</p></details>
+<details><summary>お花は選べますか？</summary><p>季節のお花で、晴れ着に合う雰囲気にお作りします。お花はおまかせです。</p></details>
+<details><summary>写真とまったく同じになりますか？</summary><p>写真は制作例です。ひとつずつ手作りのため、形や大きさが写真と少しちがうことがあります。</p></details>
+<details><summary>バルーンだけ追加できますか？</summary><p>ハートのバルーンは花束に追加できます。詳細は来店予約でご確認ください。</p></details>
+</div>
+<div class="info" id="access">
+<p class="en">ACCESS</p>
+<h2>お店の情報</h2>
+<dl>
+<dt>店名</dt><dd>pretty flower（プリティフラワー）</dd>
+<dt>住所</dt><dd>〒804-0013<br>福岡県北九州市戸畑区境川2-13-19-1</dd>
+<dt>電話</dt><dd><a href="tel:0939678903">093-967-8903</a></dd>
+<dt>営業時間</dt><dd>水〜土 11:00〜16:00<span data-end="2027-01-10"><br>（成人式当日1月10日は10:00〜12:00）</span></dd>
+<dt>資格</dt><dd>国家検定フラワー装飾士</dd>
+</dl>
+<div class="shops">
+<a href="https://www.rakuten.co.jp/prekira/" target="_blank" rel="noopener">楽天市場</a>
+<a href="https://www.creema.jp/creator/5840079" target="_blank" rel="noopener">Creema</a>
+<a href="https://minne.com/@prettyflower" target="_blank" rel="noopener">minne</a>
+<a href="https://pretty0204.thebase.in/" target="_blank" rel="noopener">BASE</a>
+<a href="https://www.instagram.com/prettyflower0204/" target="_blank" rel="noopener">Instagram</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© pretty flower　北九州市戸畑区
+</footer>
+
+<!-- いつでも押せるボタン -->
+<div class="fixbar">
+<a class="rsv" href="../order.html?t=seijin"><b>来店予約</b>写真をえらぶだけ</a>
+<a class="tel" href="tel:0939678903"><b>電話</b>093-967-8903</a>
+<a class="line" href="https://lin.ee/n4jGnVo" target="_blank" rel="noopener"><b>LINE</b>ご質問</a>
+</div>
+<script>
+(() => {
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  document.querySelectorAll('[data-start], [data-end]').forEach(section => {
+    const {start, end} = section.dataset;
+    section.hidden = Boolean((start && today < start) || (end && today > end));
+  });
+})();
+</script>
+</body>
+</html>
