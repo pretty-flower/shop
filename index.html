@@ -345,7 +345,14 @@
   </header>
 <style>
 .season{margin-top:73px;padding:14px max(3vw,12px) 0}
-.season + .season{margin-top:0}
+.season:not([hidden]) ~ .season{margin-top:0}
+.season-omikuji a{background:#2d2118}
+.season.season-omikuji img{inset:0 0 0 auto;width:62%;object-position:center 46%}
+.season.season-omikuji a::after{background:linear-gradient(90deg,#2d2118 22%,rgba(45,33,24,.7) 46%,transparent 82%)}
+@media(max-width:600px){
+  .season.season-omikuji img{width:100%}
+  .season.season-omikuji a::after{background:linear-gradient(90deg,rgba(35,24,16,.86),rgba(35,24,16,.4) 72%,rgba(35,24,16,.12))}
+}
 .season a{position:relative;display:flex;align-items:center;min-height:clamp(220px,34vw,380px);overflow:hidden;text-decoration:none;color:#faf7f2;border:1px solid #c9a84c}
 .season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .season a::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(45,31,20,.72),rgba(45,31,20,.35) 60%,rgba(45,31,20,.1))}
@@ -356,11 +363,19 @@
 .season-btn{text-shadow:none;display:inline-block;margin-top:18px;padding:12px 26px;background:#c9a84c;color:#2d1f14;font-size:15px;letter-spacing:.15em}
 .season + .hero{padding-top:28px}
 </style>
-<section class="season" data-end="2027-02-28" aria-label="いまの季節"><a href="winter/"><img src="winter/atelier-bg.jpg" alt=""><span class="season-txt"><span class="season-sub">いまの季節</span><strong class="season-ttl">冬の花じたく</strong><span class="season-desc">リース・シクラメン・お正月のお花と飾り・しめ縄レッスン</span><span class="season-btn">詳細はこちら →</span></span></a></section>
+<section class="season season-omikuji" data-start="2026-12-26" data-end="2027-01-17" hidden aria-label="お正月の花みくじ">
+  <a href="https://pretty-flower.github.io/omikuji/">
+    <img src="img/omikuji-banner.jpg" alt="">
+    <span class="season-txt">
+      <span class="season-sub">お正月の花みくじ</span>
+      <strong class="season-ttl">花みくじ</strong>
+      <span class="season-desc">1日2回まで。大吉はお花1本のプレゼント</span>
+      <span class="season-btn">詳細はこちら →</span>
+    </span>
+  </a>
+</section>
 <section class="season" data-start="2026-12-26" data-end="2027-01-10" hidden aria-label="成人式の特集"><a href="seijinshiki/"><img src="seijinshiki/img/hero.jpg" alt=""><span class="season-txt"><span class="season-sub">成人式の特集</span><strong class="season-ttl">成人式のお花</strong><span class="season-desc">二十歳の門出に、晴れ着に映えるブーケを。</span><span class="season-btn">詳細はこちら →</span></span></a></section>
-<script>
-(()=>{const h=document.querySelector('header'),s=document.querySelector('.season');if(!h||!s)return;const f=()=>{s.style.marginTop=h.offsetHeight+'px'};f();addEventListener('resize',f);addEventListener('load',f);})();
-</script>
+<section class="season" data-end="2027-02-28" aria-label="いまの季節"><a href="winter/"><img src="winter/atelier-bg.jpg" alt=""><span class="season-txt"><span class="season-sub">いまの季節</span><strong class="season-ttl">冬の花じたく</strong><span class="season-desc">リース・シクラメン・お正月のお花と飾り・しめ縄レッスン</span><span class="season-btn">詳細はこちら →</span></span></a></section>
 <script>
 (() => {
   const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
@@ -368,6 +383,13 @@
     const {start, end} = section.dataset;
     section.hidden = Boolean((start && today < start) || (end && today > end));
   });
+  const header = document.querySelector('header');
+  const firstSeason = document.querySelector('.season:not([hidden])');
+  if (!header || !firstSeason) return;
+  const updateSpacing = () => { firstSeason.style.marginTop = header.offsetHeight + 'px'; };
+  updateSpacing();
+  addEventListener('resize', updateSpacing);
+  addEventListener('load', updateSpacing);
 })();
 </script>
 
