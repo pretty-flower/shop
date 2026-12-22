@@ -222,9 +222,9 @@ var openExceptions=['2026-08-10','2026-08-11','2026-11-16','2026-11-17','2026-12
 var partialClosedDates={'2026-08-13':{closedFrom:'13:00',note:'8/13は午後休業のため、午前のみのご案内となります。'},'2026-11-16':{openFrom:'12:00',closedFrom:'16:00',note:'11/16は12:00〜16:00の営業です。'},'2026-11-17':{openFrom:'12:00',closedFrom:'16:00',note:'11/17は12:00〜16:00の営業です。'},'2026-11-19':{openFrom:'10:00',closedFrom:'13:00',note:'11/19は10:00〜13:00の営業です。'},'2027-01-10':{openFrom:'10:00',closedFrom:'12:00',note:'1/10は10:00〜12:00の営業です。'}}; // 一部時間帯のみ休業
 function pad2(n){return n<10?'0'+n:''+n;}
 function dateKey(dt){return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate());}
-var seijinUntil='2026-12-28';
+var seijinUntil='2027-01-06';
 var seijinDates=['2027-01-09','2027-01-10'];
-var seijinNote='ご予約は12月28日まで。店頭でのお渡しは、1月9日（営業時間内）または1月10日10:00〜12:00です。お花はおまかせです。';
+var seijinNote='ご予約は1月6日まで、ホームページの来店予約から受け付けております。返信は営業日になります（年末年始12月31日から1月3日・1月5日から7日はお休みです）。店頭でのお渡しは、1月9日（営業時間内）または1月10日10:00〜12:00です。お花はおまかせです。';
 function seijinToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function isOpenDay(dt){var k=dateKey(dt),w=dt.getDay();if(closedDates.indexOf(k)!==-1)return false;return openExceptions.indexOf(k)!==-1||!(w===0||w===1||w===2);}
 function renderCal(){
@@ -232,6 +232,7 @@ function renderCal(){
   var minDate=new Date(today);var bd=0; // 3営業日前まで：今日から数えて3つ目の営業日から選べる
   while(bd<3){minDate.setDate(minDate.getDate()+1);if(isOpenDay(minDate))bd++;}
   if(S.item&&S.item.minDays){var md=new Date(today);md.setDate(md.getDate()+S.item.minDays);if(md>minDate)minDate=md;}
+  if(S.purpose2==='seijin'){minDate=new Date(today);minDate.setDate(minDate.getDate()+1);} // 成人式は受付が終わるまで、お渡しの2日とも選べる
   var first=new Date(calYear,calMonth,1);
   var last=new Date(calYear,calMonth+1,0);
   var monthNames=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
