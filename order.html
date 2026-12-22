@@ -233,6 +233,8 @@ function renderCal(){
   while(bd<3){minDate.setDate(minDate.getDate()+1);if(isOpenDay(minDate))bd++;}
   if(S.item&&S.item.minDays){var md=new Date(today);md.setDate(md.getDate()+S.item.minDays);if(md>minDate)minDate=md;}
   if(S.purpose2==='seijin'){minDate=new Date(today);minDate.setDate(minDate.getDate()+1);} // 成人式は受付が終わるまで、お渡しの2日とも選べる
+  var ny=S.purpose2==='newyear'&&dateKey(today)<='2026-12-31'; // お正月2026：ご予約は12/27まで・お渡しは12/30まで。12/27まではお渡し12/29から選べる（年内最後の仕入れが12/28）
+  if(ny&&dateKey(today)<='2026-12-27'){var nyd=new Date(2026,11,29);if(minDate>nyd)minDate=nyd;}
   var first=new Date(calYear,calMonth,1);
   var last=new Date(calYear,calMonth+1,0);
   var monthNames=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
@@ -252,7 +254,7 @@ function renderCal(){
     var dstr=dateKey(dt);
     var isOpenEx=openExceptions.indexOf(dstr)!==-1;
     var isClosed=closedDates.indexOf(dstr)!==-1;
-    var disabled=dt<minDate||isClosed||(!isOpenEx&&(dow===0||dow===1||dow===2))||(S.item&&((S.item.from&&dstr<S.item.from)||(S.item.to&&dstr>S.item.to)||(S.item.dates&&S.item.dates.indexOf(dstr)<0)));
+    var disabled=dt<minDate||isClosed||(ny&&(dstr>'2026-12-30'||dateKey(today)>'2026-12-27'))||(!isOpenEx&&(dow===0||dow===1||dow===2))||(S.item&&((S.item.from&&dstr<S.item.from)||(S.item.to&&dstr>S.item.to)||(S.item.dates&&S.item.dates.indexOf(dstr)<0)));
     var sel=S.calDate&&S.calDate.getFullYear()===calYear&&S.calDate.getMonth()===calMonth&&S.calDate.getDate()===d;
     var cls='cal-day'+(dow===0?' sun':dow===6?' sat':'')+(disabled?' disabled':(sel?' on':''));
     if(disabled){
@@ -341,7 +343,7 @@ var starts=[
   {p:'newyear',name:'年末のご挨拶（シクラメン）',desc:'ご予算に合わせてご用意します',price:'2,499円（税込）から',img:'nenmatsu-cyclamen',zakka:true,months:[11,12],until:'2026-12-15',from:'2026-12-23',to:'2026-12-29',note:'ご予算に合わせてご用意します（2,499円（税込）から）。ご予約は12月15日まで、お渡しは12月23日から29日です（お店の営業日）。'},
   // レッスン（毎月入れかえ）dates＝レッスンの日だけ選べる／times＝時間／price2＝毎月の方の値段
   {p:'lesson',name:'しめ縄レッスン',desc:'12月9日から18日・14:00から',price:'5,000円（税込）',price2:'4,500円（税込）',img:'lesson-2026-12',months:[11,12],until:'2026-12-18',dates:['2026-12-09','2026-12-10','2026-12-16','2026-12-17','2026-12-18'],times:['14:00から'],note:'福を迎える しめ縄レッスンです。1回 5,000円（税込）、毎月のレッスンにお越しの方は 4,500円（税込）。レッスンの日：12月9日（水）・10日（木）・16日（水）・17日（木）・18日（金）14:00から。'},
-  {p:'newyear',s:'ba',name:'お正月のアレンジ',desc:'12月だけのご予約',img:'newyear-ba',month:12},
+  {p:'newyear',s:'ba',name:'お正月のアレンジ',desc:'12月だけのご予約',img:'newyear-ba',month:12,until:'2026-12-27'},
   {p:'cele',s:'bq',name:'花束',desc:'お祝い・ギフト',img:'style-bq'},
   {p:'cele',s:'ba',name:'カゴアレンジ',desc:'お祝い・ギフト',img:'style-ba'},
   {p:'cele',s:'st',name:'置くだけブーケ',desc:'お祝い・ギフト',img:'style-st'},
